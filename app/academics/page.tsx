@@ -173,7 +173,7 @@ export default function AcademicsPage() {
   // Keyboard navigation
   // ═══════════════════════════════════════════════════════════════
   useEffect(() => {
-    const handleKeyDown = (e) => {
+    const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'ArrowLeft') {
         setActiveSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
       } else if (e.key === 'ArrowRight') {
