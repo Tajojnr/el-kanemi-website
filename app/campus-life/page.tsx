@@ -1,37 +1,49 @@
-﻿import NavBar from "../components/NavBar";
+﻿"use client";
+import { useState } from "react";
+import Image from "next/image";
+import Footer from "../components/Footer";
+import NavBar from "../components/NavBar";
 
-type PlaceholderPhoto = {
+type Photo = {
+  src: string;
   caption: string;
   category: string;
   aspect: string;
-  tone: "dark" | "emerald" | "gold" | "warm";
 };
 
-const tones: Record<PlaceholderPhoto["tone"], string> = {
-  dark: "bg-[#080C0A]",
-  emerald: "bg-[#0F5A42]",
-  gold: "bg-[#C9A03D]",
-  warm: "bg-[#080C0A]/80",
-};
+const photos: Photo[] = [
+  // Classrooms
+  { src: "/campus/classroom-students-1.jpg", caption: "Classroom in session", category: "Classrooms", aspect: "aspect-square" },
+  { src: "/campus/classroom-students-2.jpg", caption: "Secondary classroom", category: "Classrooms", aspect: "aspect-[3/4]" },
+  { src: "/campus/nursery-pupils-in-class.jpg", caption: "Nursery pupils at their lesson", category: "Classrooms", aspect: "aspect-[3/2]" },
+  { src: "/campus/teacher-with-students.jpg", caption: "A teacher with students", category: "Classrooms", aspect: "aspect-square" },
 
-const photos: PlaceholderPhoto[] = [
-  { caption: "Morning assembly", category: "Campus grounds", aspect: "aspect-[3/4]", tone: "dark" },
-  { caption: "Hifz class in session", category: "Classrooms", aspect: "aspect-square", tone: "emerald" },
-  { caption: "Hostel courtyard", category: "Hostel life", aspect: "aspect-[4/5]", tone: "gold" },
-  { caption: "Secondary science lab", category: "Classrooms", aspect: "aspect-[3/2]", tone: "warm" },
-  { caption: "Evening Qur'an circle", category: "Hostel life", aspect: "aspect-square", tone: "dark" },
-  { caption: "Primary section playground", category: "Campus grounds", aspect: "aspect-[3/4]", tone: "gold" },
-  { caption: "Inter-house sports day", category: "Student activities", aspect: "aspect-[4/5]", tone: "emerald" },
-  { caption: "Arabic language club", category: "Student activities", aspect: "aspect-[3/2]", tone: "warm" },
-  { caption: "Library and study hall", category: "Classrooms", aspect: "aspect-square", tone: "gold" },
-  { caption: "Boarding students at breakfast", category: "Hostel life", aspect: "aspect-[3/4]", tone: "dark" },
-  { caption: "Main gate and entrance", category: "Campus grounds", aspect: "aspect-[3/2]", tone: "emerald" },
-  { caption: "Debate and public speaking club", category: "Student activities", aspect: "aspect-square", tone: "warm" },
+  // Student activities
+  { src: "/campus/debate-club.jpg", caption: "Debate club", category: "Student activities", aspect: "aspect-[4/5]" },
+  { src: "/campus/young-scholars-club.jpg", caption: "Young Scholars Club", category: "Student activities", aspect: "aspect-square" },
+  { src: "/campus/field-activity.jpg", caption: "Field activity", category: "Student activities", aspect: "aspect-[3/2]" },
+  { src: "/campus/student-model-project.jpg", caption: "A student's award winning model of the College", category: "Student activities", aspect: "aspect-[3/4]" },
+
+  // Campus grounds
+  { src: "/campus/morning-assembly.jpg", caption: "Morning assembly", category: "Campus grounds", aspect: "aspect-[3/4]" },
+  { src: "/campus/girls-section-assembly.jpg", caption: "Girls' section assembly", category: "Campus grounds", aspect: "aspect-square" },
+  { src: "/campus/campus-compound.jpg", caption: "The College compound", category: "Campus grounds", aspect: "aspect-[3/2]" },
+  { src: "/campus/campus-mosque.jpg", caption: "The campus mosque", category: "Campus grounds", aspect: "aspect-[4/5]" },
+  { src: "/campus/assembly-hall.jpg", caption: "Al Faruq Hall", category: "Campus grounds", aspect: "aspect-square" },
+  { src: "/campus/open-field.jpg", caption: "The open field", category: "Campus grounds", aspect: "aspect-[3/2]" },
+  { src: "/campus/plantation.jpg", caption: "The College plantation", category: "Campus grounds", aspect: "aspect-[3/4]" },
 ];
 
-const categories = ["All", "Classrooms", "Hostel life", "Student activities", "Campus grounds"];
+const categories = ["All", "Classrooms", "Student activities", "Campus grounds"];
 
 export default function CampusLifePage() {
+  const [activeCategory, setActiveCategory] = useState("All");
+
+  const filteredPhotos =
+    activeCategory === "All"
+      ? photos
+      : photos.filter((p) => p.category === activeCategory);
+
   return (
     <main className="bg-[#F0EDE8] text-[#080C0A]">
       <NavBar />
@@ -46,8 +58,8 @@ export default function CampusLifePage() {
             Campus Life
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#F0EDE8]/75 sm:text-lg">
-            Classrooms and hostels, morning assembly and evening recitation
-            â€” a look at what daily life on campus actually looks like.
+            Classrooms and courtyards, morning assembly and student clubs, a
+            look at what daily life on campus actually looks like.
           </p>
         </div>
       </section>
@@ -56,72 +68,65 @@ export default function CampusLifePage() {
       <section className="bg-white px-4 pt-10 sm:px-6">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-wrap justify-center gap-3">
-            {categories.map((cat, i) => (
-              <span
+            {categories.map((cat) => (
+              <button
                 key={cat}
+                onClick={() => setActiveCategory(cat)}
                 className={
-                  i === 0
-                    ? "rounded-full bg-[#0F5A42] px-5 py-2 text-xs font-semibold text-[#F0EDE8] sm:text-sm"
-                    : "rounded-full border border-[#080C0A]/15 px-5 py-2 text-xs font-semibold text-[#080C0A]/60 sm:text-sm"
+                  activeCategory === cat
+                    ? "rounded-full bg-[#0F5A42] px-5 py-2 text-xs font-semibold text-[#F0EDE8] transition-colors focus:outline-none focus:ring-2 focus:ring-[#0F5A42] focus:ring-offset-2 sm:text-sm"
+                    : "rounded-full border border-[#080C0A]/15 px-5 py-2 text-xs font-semibold text-[#080C0A]/60 transition-colors hover:border-[#0F5A42] hover:text-[#0F5A42] focus:outline-none focus:ring-2 focus:ring-[#0F5A42] focus:ring-offset-2 sm:text-sm"
                 }
               >
                 {cat}
-              </span>
+              </button>
             ))}
           </div>
         </div>
       </section>
 
-      {/* MASONRY GALLERY â€” placeholder blocks, ready to swap for real photography */}
+      {/* MASONRY GALLERY — real photography */}
       <section className="bg-white px-4 py-10 sm:px-6 sm:py-14">
         <div className="mx-auto max-w-6xl">
-          <div className="columns-2 gap-4 sm:columns-3 sm:gap-5 md:columns-4">
-            {photos.map((photo) => (
-              <div
-                key={photo.caption}
-                className={`group relative mb-4 break-inside-avoid overflow-hidden rounded-2xl shadow-sm sm:mb-5 ${photo.aspect} ${tones[photo.tone]}`}
-              >
-                {/* placeholder texture */}
+          {filteredPhotos.length === 0 ? (
+            <div className="py-20 text-center">
+              <p className="text-[#080C0A]/40">No photos in this category yet.</p>
+            </div>
+          ) : (
+            <div className="columns-2 gap-4 transition-opacity duration-300 sm:columns-3 sm:gap-5 md:columns-4">
+              {filteredPhotos.map((photo, index) => (
                 <div
-                  aria-hidden
-                  className="absolute inset-0 opacity-20"
-                  style={{
-                    backgroundImage:
-                      "repeating-linear-gradient(135deg, #F0EDE8 0, #F0EDE8 1px, transparent 1px, transparent 14px)",
-                  }}
-                />
-                <div className="absolute inset-0 flex items-end p-4">
-                  <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-widest text-[#F0EDE8]/60">
-                      {photo.category}
-                    </p>
-                    <p className="mt-1 font-serif text-sm leading-snug text-[#F0EDE8] sm:text-base">
-                      {photo.caption}
-                    </p>
+                  key={photo.src}
+                  className={`group relative mb-4 break-inside-avoid overflow-hidden rounded-2xl bg-[#080C0A]/5 shadow-sm sm:mb-5 ${photo.aspect}`}
+                >
+                  <Image
+                    src={photo.src}
+                    alt={photo.caption}
+                    fill
+                    sizes="(min-width: 768px) 25vw, (min-width: 640px) 33vw, 50vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading={index < 6 ? "eager" : "lazy"}
+                    priority={index < 6}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#080C0A]/70 via-transparent to-transparent" />
+                  <div className="absolute inset-0 flex items-end p-4">
+                    <div>
+                      <p className="text-[10px] font-semibold uppercase tracking-widest text-[#F0EDE8]/70">
+                        {photo.category}
+                      </p>
+                      <p className="mt-1 font-serif text-sm leading-snug text-[#F0EDE8] sm:text-base">
+                        {photo.caption}
+                      </p>
+                    </div>
                   </div>
                 </div>
-                {/* camera icon marks this as an image placeholder */}
-                <div className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-[#F0EDE8]/15">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    className="h-3.5 w-3.5 text-[#F0EDE8]/70"
-                  >
-                    <path
-                      d="M4 8h3l1.5-2h7L17 8h3a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                    />
-                    <circle cx="12" cy="13" r="3.2" stroke="currentColor" strokeWidth="1.5" />
-                  </svg>
-                </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* A DAY IN THE LIFE â€” brief narrative strip */}
+      {/* A DAY IN THE LIFE — brief narrative strip */}
       <section className="bg-[#F0EDE8] px-4 py-14 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <p className="text-center text-xs font-semibold uppercase tracking-[0.25em] text-[#0F5A42]">
@@ -175,6 +180,7 @@ export default function CampusLifePage() {
         </div>
       </section>
 
-      </main>
+      <Footer />
+    </main>
   );
 }

@@ -1,77 +1,131 @@
 ﻿"use client";
-
+import Image from "next/image";
+import Footer from "../components/Footer";
 import NavBar from "../components/NavBar";
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+/* ─────────────────────────────────────────────
    DATA
-â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+───────────────────────────────────────────── */
 
 const founder = {
-  name: "Malam [Founder's Full Name]",
+  name: "Alhaji Muhammad Arif Zabadneh",
   title: "Founder, El-Kanemi College of Islamic Theology",
   era: "Est. 1974",
-  photoPlaceholder: true,
-  quote:
-    "He envisioned a school where a child could memorise the Quran, master the Arabic sciences, and still sit the national examinations on equal footing with any student in Nigeria.",
-  bio: "In the early 1970s, Maiduguri lacked an institution that could nurture both the Islamic scholar and the modern citizen within the same child. Malam [Founder's Name] changed that. Drawing on his own education in the classical Islamic tradition, he established El-Kanemi College with a handful of students, a clear vision, and an unshakeable belief that faith and formal learning were not in competition â€” they were companions. His name is still spoken with reverence by every generation of alumni.",
+  vision:
+    "The College was founded to fulfil a bequest from the founder's father, Sheikh Abdul-Latif Zabadneh, a Syrian-born Islamic preacher who settled in Nigeria to spread Islam and the Arabic language. His instruction to his son was simple: establish an Islamic school to carry that call forward.",
+  bio: "Alhaji Muhammad Arif Zabadneh founded El-Kanemi College in Maiduguri in 1974; it was officially opened in 1975 by General Muhammad Buhari, then Governor of Nigeria's North-Eastern Region, who would later serve as the nation's President. A successful businessman, Alhaji Muhammad Arif personally financed the College from its founding until it reached thirty years of age and became self-sufficient. He continues, to this day, to be the sole financial supporter of the College's orphan care section, established for children who lost parents and relatives in the region's conflict with Boko Haram. His name is still spoken with reverence by every generation of alumni.",
 };
 
-const pastDirectors = [
+// Full Director-General lineage, 1975 – present
+const directorGeneral = [
   {
-    name: "Alhaji [Name]",
-    title: "Director, 1st Generation",
-    era: "197X â€“ 198X",
-    note: "Steered the college through its founding decade, overseeing the construction of the first permanent classrooms and the formalisation of the Hifz programme.",
+    name: "Sheikh Engineer Ma'mun al-Juwayjati",
+    era: "1975 – 1976",
+    note: "Arrived from Damascus in 1974 to complete the College's construction; served as its first Director, briefly, before returning to Syria.",
   },
   {
-    name: "Alhaji [Name]",
-    title: "Director, 2nd Generation",
-    era: "198X â€“ 199X",
-    note: "Expanded enrolment to include a primary section and strengthened ties with the Borno State Ministry of Education, earning the college full government recognition.",
+    name: "Professor Dr. Ahmad Khan",
+    era: "Following Sheikh Ma'mun's first term",
+    note: "Pakistani academic who took the reins with Sheikh Ma'mun serving as his deputy.",
   },
   {
-    name: "Alhaji [Name]",
-    title: "Director, 3rd Generation",
-    era: "199X â€“ 200X",
-    note: "Oversaw the construction of the secondary school block and introduced the sciences and commerce streams, ensuring graduates could pursue any tertiary pathway.",
+    name: "Dr. Nafis al-Din al-Siddiq",
+    era: "Brief tenure, before 1978",
+    note: "Pakistani academic; moved on to Maiduguri University after a short period, with Sheikh Muwaffaq al-Jaza'iri serving as assistant and teacher throughout.",
   },
   {
-    name: "Alhaji [Name]",
-    title: "Director, 4th Generation",
-    era: "200X â€“ 201X",
-    note: "Led the college through a period of significant growth, doubling student enrolment and inaugurating the hostel facilities that serve students from across the North-East.",
+    name: "Sheikh Muwaffaq al-Jaza'iri",
+    era: "1978 – 1980",
+    note: "",
+  },
+  {
+    name: "Sheikh Jamal al-Din al-Shuqayr",
+    era: "1980 – 1983",
+    note: "Oversaw the founding of El-Kanemi Primary School before returning to Damascus.",
+  },
+  {
+    name: "Sheikh Nizar al-Halabi",
+    era: "1984 – 1985",
+    note: "First of two terms leading the College. May Allah have mercy on him.",
+  },
+  {
+    name: "Sheikh Engineer Ma'mun al-Juwayjati",
+    era: "1985 – 1990",
+    note: "Returned for a second term. Expanded the Primary School (completed 1989), expanded the College further in 1990, and began construction of Abdul-Latif Mosque on campus.",
+  },
+  {
+    name: "Sheikh Nizar al-Halabi",
+    era: "1990 – 1991",
+    note: "Second term. Sheikh Zakariya jimoh served as deputy Director-General in 1991.",
+  },
+  {
+    name: "Sheikh Dr. Mu'ayyad al-Rashid",
+    era: "1992 – 2003",
+    note: "Founded the Diploma Section and the Girls' Secondary Section (both 1993), and the Educational Center for Teaching Mothers (2001).",
+  },
+  {
+    name: "Dr. Muhammad Sani Idris al-Blatori",
+    era: "2003 – 2024",
+    note: "The College's first Nigerian Director-General, and its longest-serving. Oversaw major infrastructure growth and El-Kanemi's 2014 recognition as Nigeria's best private secondary school.",
+  },
+  {
+    name: "Sheikh Judge Zubair Muhammad Wasagu",
+    era: "2024 – present",
+    note: "The College's current Director-General — and himself a graduate of El-Kanemi's founding Cohort 1, 1981.",
+  },
+];
+
+// Directors with detailed biographical records
+const featuredDirectors = [
+  {
+    name: "Sheikh Engineer Ma'mun al-Juwayjati",
+    years: "Director, 1975–76 and 1985–90",
+    bio: "Born in Damascus in 1946, Sheikh Ma'mun trained as an architectural engineer, graduating from Damascus University in 1967, while pursuing Shari'ah studies alongside his father, Sheikh Arif al-Juwayjati, a noted Hanafi jurist. He came to Nigeria in 1974 at the request of the College's founder, who was seeking a religious engineer to build the school. He personally completed the College's original construction, served briefly as its first Director, and returned a second time in 1985 for a five-year term, during which he expanded the Primary School, grew the campus further, and began construction of the Abdul-Latif Mosque. He now serves as imam of al-Hussein Congregational Mosque in Damascus, where he continues to teach Shari'ah sciences.",
+    photo: "/directors/juwayjati.png",
+  },
+  {
+    name: "Sheikh Dr. Mu'ayyad Mahmud al-Rashid",
+    years: "Director, 1992–2003",
+    bio: "Born in Fiq, in the Syrian Golan Heights, in 1963, his family was displaced when Fiq fell in 1967. He studied in Aleppo, Damascus, and Saudi Arabia, trained at Al-Furqan Institute for Shari'ah Studies, and completed a university degree and postgraduate diploma at Damascus University in 1987. He arrived in Jos, Nigeria in 1988 to direct Al-Iman School, before moving to Maiduguri in 1992 to lead El-Kanemi College. During his eleven years as Director, he founded the Diploma Section, the Girls' Secondary Section, and the Educational Center for Teaching Mothers, reformed the College's Arabic curriculum, and co-authored Arabic textbooks still used in Islamic schools today.",
+    photo: "/directors/rashid.png",
+  },
+  {
+    name: "Dr. Muhammad Sani Idris al-Blatori",
+    years: "Director, 2003–2024",
+    bio: "Born in Inguru, Yobe State, in 1970, Dr. Muhammad Sani Idris, known by his birthplace as al-Blatori, is himself an El-Kanemi graduate, going on to earn further degrees in Niger, Maiduguri, and Keffi before completing a doctorate in Islamic Studies in 2017. He became the College's first Nigerian Director-General in 2003, serving until 2024. He has the longest tenure in its history, and later serving as Commissioner for Education, Yobe State. Under his leadership the College grew to over 250 classrooms, added new laboratories, computer centers, and dormitories, and was named Nigeria's best private secondary school in 2014, having also won the Desert Herald prize for NECO administration three years running (2012–2014). His tenure drew visits from prominent figures including the Sultan of Kano and the Sultan of Muslims in Nigeria, Abubakar Sa'ad, and saw satellite schools founded in Kwara, Nasarawa, Borno, Katsina, and Sokoto States.",
+    photo: "/directors/sani.png",
   },
 ];
 
 const currentLeadership = [
   {
-    name: "Alhaji [General Director's Full Name]",
+    name: "Sheikh Judge Zubair Muhammad Wasagu",
     title: "General Director",
-    credential: "[Academic & Islamic credentials â€” e.g. PhD, Al-Azhar / BUK]",
-    bio: "Under his stewardship, El-Kanemi has entered a new era â€” launching the diploma programme affiliated with the University of Maiduguri and deepening the college's academic partnerships while preserving the founding spirit. He combines decades of administrative experience with a scholar's commitment to the college's Islamic identity.",
-    photoPlaceholder: true,
+    credential: "In office since 2024",
+    bio: "The current and eleventh Director-General in the College's history and fittingly, the College's own top graduate, having led Cohort 1 to a distinction in 1981. His tenure continues a lineage of leadership stretching back to the College's founding in 1975.",
     isGeneral: true,
+    photo: "/directors/zubair.jpg",
   },
   {
-    name: "Alhaji [Deputy Director's Full Name]",
+    name: "Dr. Zakariya Jimoh",
     title: "Deputy Director",
-    credential: "[Academic credentials â€” e.g. MA Islamic Studies, UNIMAID]",
-    bio: "The institutional memory of El-Kanemi. The Deputy Director has served the college across multiple roles over [X] years and is the author of the definitive account of the college's history. His daily presence in the school is a living link between the founding generation and the students of today.",
-    photoPlaceholder: true,
+    credential: "Serving El-Kanemi College since 1991",
+    bio: "The institutional memory of El-Kanemi. Dr. Zakariya Jimoh has served the college across multiple decades including as Deputy Director-General as early as 1991. And he is the author of the definitive account of the college's history. His daily presence in the school is a living link between the founding generation and the students of today.",
     isGeneral: false,
+    photo: null,
   },
 ];
 
 const legacyStats = [
   { value: "50+", label: "Years of continuous education" },
-  { value: "4", label: "Generations of Directors" },
+  { value: "11", label: "Directors-General since founding" },
   { value: "1000s", label: "Alumni across Nigeria & beyond" },
   { value: "1", label: "Unbroken founding vision" },
 ];
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+/* ─────────────────────────────────────────────
    COMPONENTS
-â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+───────────────────────────────────────────── */
 
 /** Square photo placeholder with archival-feel styling */
 function PhotoBlock({
@@ -93,20 +147,13 @@ function PhotoBlock({
           : "linear-gradient(135deg, #0F5A42 0%, #0a3d2d 100%)",
       }}
     >
-      {/* Grain texture via SVG filter */}
       <svg className="absolute inset-0 w-full h-full opacity-20 pointer-events-none" aria-hidden>
         <filter id={`grain-${name.replace(/\s/g, "")}`}>
           <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" />
           <feColorMatrix type="saturate" values="0" />
         </filter>
-        <rect
-          width="100%"
-          height="100%"
-          filter={`url(#grain-${name.replace(/\s/g, "")})`}
-        />
+        <rect width="100%" height="100%" filter={`url(#grain-${name.replace(/\s/g, "")})`} />
       </svg>
-
-      {/* Placeholder icon */}
       <svg
         width={large ? "56" : "40"}
         height={large ? "56" : "40"}
@@ -134,18 +181,17 @@ function PhotoBlock({
   );
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+/* ─────────────────────────────────────────────
    PAGE
-â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+───────────────────────────────────────────── */
 
 export default function LeadershipLegacyPage() {
   return (
     <main className="min-h-screen bg-[#F0EDE8] font-sans">
       <NavBar />
 
-      {/* â”€â”€ Hero â”€â”€ */}
+      {/* ── Hero ── */}
       <section className="relative bg-[#080C0A] overflow-hidden">
-        {/* Decorative Arabic text */}
         <div
           aria-hidden
           className="pointer-events-none absolute right-0 top-0 bottom-0 flex items-center opacity-[0.035] select-none pr-4"
@@ -154,7 +200,7 @@ export default function LeadershipLegacyPage() {
             className="text-[#C9A03D] font-bold leading-none"
             style={{ fontSize: "clamp(100px, 22vw, 280px)", fontFamily: "serif" }}
           >
-            Ù‚ÙŠØ§Ø¯Ø©
+            قيادة
           </span>
         </div>
 
@@ -172,10 +218,9 @@ export default function LeadershipLegacyPage() {
             <span className="text-[#C9A03D]">Steadfast Guardianship</span>
           </h1>
           <p className="text-[#F0EDE8]/65 max-w-2xl text-base sm:text-lg leading-relaxed">
-            El-Kanemi College has been shaped by a succession of scholars and administrators who held one thing constant across five decades: the belief that Islamic education and academic excellence belong together.
+            El-Kanemi College has been shaped by eleven Directors-General across five decades, united by one belief: that Islamic education and academic excellence belong together.
           </p>
 
-          {/* Legacy stats strip */}
           <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-2xl">
             {legacyStats.map((s) => (
               <div key={s.label}>
@@ -189,10 +234,9 @@ export default function LeadershipLegacyPage() {
         <div className="h-px w-full bg-[#C9A03D]/15" />
       </section>
 
-      {/* â”€â”€ The Founder â”€â”€ */}
+      {/* ── The Founder ── */}
       <section className="bg-white py-16 sm:py-24">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          {/* Section label */}
           <div className="flex items-center gap-4 mb-12">
             <div className="h-px flex-1 bg-[#C9A03D]/25" />
             <p className="text-[#C9A03D] tracking-[0.25em] uppercase text-xs font-semibold whitespace-nowrap">
@@ -202,28 +246,30 @@ export default function LeadershipLegacyPage() {
           </div>
 
           <div className="flex flex-col md:flex-row gap-10 md:gap-14 items-start">
-            {/* Photo */}
             <div className="w-full md:w-72 flex-shrink-0">
-              <PhotoBlock name={founder.name} large archival />
+              <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden bg-[#1a150e]">
+                <Image
+                  src="/founder.png"
+                  alt={founder.name}
+                  fill
+                  sizes="(min-width: 768px) 288px, 100vw"
+                  className="object-cover"
+                  priority
+                />
+              </div>
               <p className="text-center text-[#080C0A]/40 text-xs mt-3 italic">
-                {founder.era} â€” [Archival photography pending]
+                {founder.era}
               </p>
             </div>
 
-            {/* Text */}
             <div className="flex-1">
-              {/* Pull quote */}
-              <div className="relative mb-8">
-                <span
-                  aria-hidden
-                  className="absolute -top-4 -left-2 text-[#C9A03D] opacity-20 font-serif leading-none select-none"
-                  style={{ fontSize: "5rem" }}
-                >
-                  "
-                </span>
-                <blockquote className="relative z-10 text-[#080C0A] text-base sm:text-lg italic leading-relaxed font-medium pl-4 border-l-2 border-[#C9A03D]">
-                  {founder.quote}
-                </blockquote>
+              <div className="relative mb-8 pl-4 border-l-2 border-[#C9A03D]">
+                <p className="text-[#080C0A]/70 text-xs uppercase tracking-widest font-semibold mb-2">
+                  The founding vision
+                </p>
+                <p className="text-[#080C0A] text-base sm:text-lg italic leading-relaxed font-medium">
+                  {founder.vision}
+                </p>
               </div>
 
               <h2 className="text-[#080C0A] text-xl sm:text-2xl font-bold mb-1">
@@ -238,75 +284,106 @@ export default function LeadershipLegacyPage() {
         </div>
       </section>
 
-      {/* â”€â”€ Past Directors â”€â”€ */}
+      {/* ── Director-General Timeline ── */}
       <section className="bg-[#F0EDE8] py-16 sm:py-24">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <div className="flex items-center gap-4 mb-12">
             <div className="h-px flex-1 bg-[#C9A03D]/25" />
             <p className="text-[#C9A03D] tracking-[0.25em] uppercase text-xs font-semibold whitespace-nowrap">
-              Past Directors
+              Directors-General, 1975 – Present
             </p>
             <div className="h-px flex-1 bg-[#C9A03D]/25" />
           </div>
 
-          {/* Vertical timeline on mobile, horizontal on desktop */}
           <div className="relative">
-            {/* Connecting spine â€” visible on md+ */}
             <div
               aria-hidden
-              className="hidden md:block absolute top-[72px] left-0 right-0 h-px bg-[#C9A03D]/25"
+              className="absolute left-4 top-0 h-full w-px bg-[#C9A03D]/30 sm:left-1/2 sm:-translate-x-1/2"
             />
-
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-              {pastDirectors.map((d, i) => (
-                <div key={d.name} className="flex md:flex-col gap-5 md:gap-0 items-start md:items-center relative">
-                  {/* Mobile: vertical connector */}
-                  {i < pastDirectors.length - 1 && (
-                    <div
-                      aria-hidden
-                      className="md:hidden absolute left-[19px] top-10 bottom-0 w-px bg-[#C9A03D]/25"
-                      style={{ top: "2.5rem" }}
-                    />
-                  )}
-
-                  {/* Photo + era node */}
-                  <div className="flex-shrink-0 md:mb-5 relative">
-                    <div className="w-10 h-10 md:w-14 md:h-14 rounded-full bg-[#0F5A42]/10 border border-[#C9A03D]/40 flex items-center justify-center z-10 relative">
-                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                        <circle cx="10" cy="7" r="3" stroke="#C9A03D" strokeWidth="1.4" />
-                        <path d="M3 18c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke="#C9A03D" strokeWidth="1.4" strokeLinecap="round" />
-                      </svg>
-                    </div>
-                  </div>
-
-                  {/* Card */}
-                  <div className="flex-1 md:flex-none md:w-full">
-                    <div className="rounded-2xl bg-white shadow-sm p-5 md:mt-0">
-                      <p className="text-[#C9A03D] text-xs font-semibold tracking-wider mb-1">
-                        {d.era}
-                      </p>
-                      <h3 className="text-[#080C0A] font-bold text-sm sm:text-base mb-0.5">
-                        {d.name}
-                      </h3>
-                      <p className="text-[#0F5A42] text-xs font-medium mb-3">{d.title}</p>
-                      <p className="text-[#080C0A]/60 text-xs sm:text-sm leading-relaxed">
+            <ol className="space-y-9 sm:space-y-11">
+              {directorGeneral.map((d, i) => (
+                <li
+                  key={d.name + d.era}
+                  className="relative pl-12 sm:grid sm:grid-cols-2 sm:gap-10 sm:pl-0"
+                >
+                  <div
+                    aria-hidden
+                    className="absolute left-2.5 top-1 h-3 w-3 -translate-x-1/2 rounded-full border-2 border-[#C9A03D] bg-white sm:left-1/2"
+                  />
+                  <div
+                    className={
+                      i % 2 === 0
+                        ? "sm:col-start-1 sm:pr-10 sm:text-right"
+                        : "sm:col-start-2 sm:pl-10"
+                    }
+                  >
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#C9A03D]">
+                      {d.era}
+                    </p>
+                    <h3 className="mt-1 font-serif text-lg text-[#080C0A]">
+                      {d.name}
+                    </h3>
+                    {d.note && (
+                      <p className="mt-2 text-sm leading-relaxed text-[#080C0A]/65">
                         {d.note}
                       </p>
-                    </div>
+                    )}
                   </div>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
-
-          <p className="text-center text-[#080C0A]/35 text-xs mt-10 italic">
-            Names, dates, and archival photographs will be sourced from the Deputy Director's personal records and the college archives.
-          </p>
         </div>
       </section>
 
-      {/* â”€â”€ Current Leadership â”€â”€ */}
+      {/* ── Featured Directors: three full profiles ── */}
       <section className="bg-white py-16 sm:py-24">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <div className="flex items-center gap-4 mb-12">
+            <div className="h-px flex-1 bg-[#C9A03D]/25" />
+            <p className="text-[#C9A03D] tracking-[0.25em] uppercase text-xs font-semibold whitespace-nowrap">
+              Those Who Shaped the College
+            </p>
+            <div className="h-px flex-1 bg-[#C9A03D]/25" />
+          </div>
+
+          <div className="flex flex-col gap-10">
+            {featuredDirectors.map((d, i) => (
+              <div
+                key={d.name}
+                className="rounded-2xl overflow-hidden flex flex-col sm:flex-row shadow-sm bg-[#F0EDE8]"
+              >
+                <div className="sm:w-56 md:w-64 flex-shrink-0 p-5 sm:p-6">
+                  {d.photo ? (
+                    <div className="relative w-full aspect-square rounded-2xl overflow-hidden bg-[#1a150e]">
+                      <Image
+                        src={d.photo}
+                        alt={d.name}
+                        fill
+                        sizes="(min-width: 768px) 256px, 100vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <PhotoBlock name={d.name} large={false} archival />
+                  )}
+                </div>
+                <div className="flex-1 p-6 sm:p-8 flex flex-col justify-center">
+                  <h3 className="text-[#080C0A] font-bold text-xl sm:text-2xl mb-1">
+                    {d.name}
+                  </h3>
+                  <p className="text-[#0F5A42] text-sm font-semibold mb-5">{d.years}</p>
+                  <div className="h-px bg-[#080C0A]/10 mb-5" />
+                  <p className="text-[#080C0A]/65 text-sm leading-relaxed">{d.bio}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Current Leadership ── */}
+      <section className="bg-[#F0EDE8] py-16 sm:py-24">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <div className="flex items-center gap-4 mb-12">
             <div className="h-px flex-1 bg-[#C9A03D]/25" />
@@ -321,17 +398,25 @@ export default function LeadershipLegacyPage() {
               <div
                 key={leader.name}
                 className={`rounded-2xl overflow-hidden flex flex-col sm:flex-row shadow-sm ${
-                  leader.isGeneral
-                    ? "bg-[#080C0A]"
-                    : "bg-[#F0EDE8]"
+                  leader.isGeneral ? "bg-[#080C0A]" : "bg-white"
                 }`}
               >
-                {/* Photo column */}
                 <div className="sm:w-56 md:w-64 flex-shrink-0 p-5 sm:p-6">
-                  <PhotoBlock name={leader.name} large={false} archival={false} />
+                  {leader.photo ? (
+                    <div className="relative w-full aspect-square rounded-2xl overflow-hidden bg-[#1a150e]">
+                      <Image
+                        src={leader.photo}
+                        alt={leader.name}
+                        fill
+                        sizes="(min-width: 768px) 256px, 100vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <PhotoBlock name={leader.name} large={false} archival={false} />
+                  )}
                 </div>
 
-                {/* Content */}
                 <div className="flex-1 p-6 sm:p-8 flex flex-col justify-center">
                   {leader.isGeneral && (
                     <span className="inline-block mb-4 text-[#C9A03D] bg-[#C9A03D]/10 border border-[#C9A03D]/30 text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full w-fit">
@@ -360,7 +445,6 @@ export default function LeadershipLegacyPage() {
                     {leader.credential}
                   </p>
 
-                  {/* Thin divider */}
                   <div
                     className={`h-px mb-5 ${
                       leader.isGeneral ? "bg-[#F0EDE8]/10" : "bg-[#080C0A]/10"
@@ -381,7 +465,7 @@ export default function LeadershipLegacyPage() {
         </div>
       </section>
 
-      {/* â”€â”€ Values banner â”€â”€ */}
+      {/* ── Values banner ── */}
       <section className="bg-[#0F5A42] py-14 sm:py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-12">
@@ -396,22 +480,22 @@ export default function LeadershipLegacyPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {[
               {
-                arabic: "Ø£Ù…Ø§Ù†Ø©",
+                arabic: "أمانة",
                 english: "Amanah",
                 meaning: "Trustworthiness",
-                desc: "Every director has treated the institution as a trust â€” not their own achievement, but a responsibility held on behalf of the community and the generation yet to come.",
+                desc: "Every director has treated the institution as a trust — not their own achievement, but a responsibility held on behalf of the community and the generation yet to come.",
               },
               {
-                arabic: "Ø¹Ù„Ù…",
+                arabic: "علم",
                 english: "Ilm",
                 meaning: "Knowledge",
                 desc: "The college has never separated worldly learning from Islamic scholarship. This integration was the founder's original insight and remains the compass of every leader after him.",
               },
               {
-                arabic: "ØµØ¨Ø±",
+                arabic: "صبر",
                 english: "Sabr",
                 meaning: "Perseverance",
-                desc: "Through security challenges, funding shortfalls, and a changing educational landscape, El-Kanemi's leadership has kept the institution open and its mission undiluted.",
+                desc: "Through eleven changes of leadership and a changing educational landscape, El-Kanemi's leadership has kept the institution open and its mission undiluted.",
               },
             ].map((v) => (
               <div key={v.english} className="rounded-2xl bg-white/10 p-7 text-center">
@@ -433,7 +517,7 @@ export default function LeadershipLegacyPage() {
         </div>
       </section>
 
-      {/* â”€â”€ CTA â”€â”€ */}
+      {/* ── CTA ── */}
       <section className="bg-[#080C0A] py-16 sm:py-20 text-center relative overflow-hidden">
         <div
           aria-hidden
@@ -443,7 +527,7 @@ export default function LeadershipLegacyPage() {
             className="text-[#C9A03D] font-bold"
             style={{ fontSize: "clamp(80px, 18vw, 200px)", fontFamily: "serif" }}
           >
-            Ø¥Ø±Ø«
+            إرث
           </span>
         </div>
         <div className="relative z-10 max-w-xl mx-auto px-4 sm:px-6">
@@ -473,7 +557,7 @@ export default function LeadershipLegacyPage() {
         </div>
       </section>
 
-      {/* â”€â”€ Footer â”€â”€ */}
-      </main>
+      <Footer />
+    </main>
   );
 }

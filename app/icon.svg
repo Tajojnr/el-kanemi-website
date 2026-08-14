@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Outer dark circle -->
+  <circle cx="32" cy="32" r="32" fill="#080C0A"/>
+
+  <!-- Inner white circle -->
+  <circle cx="32" cy="32" r="28" fill="#ffffff"/>
+
+  <!-- Sun rays (green lines radiating from behind the book) -->
+  <!-- Center of sun rise: cx=32, cy=38 -->
+  <g stroke="#0F5A42" stroke-width="1.4" stroke-linecap="round">
+    <!-- straight up -->
+    <line x1="32" y1="38" x2="32" y2="10"/>
+    <!-- left rays -->
+    <line x1="32" y1="38" x2="19" y2="12"/>
+    <line x1="32" y1="38" x2="11" y2="19"/>
+    <line x1="32" y1="38" x2="8"  y2="30"/>
+    <line x1="32" y1="38" x2="10" y2="38"/>
+    <!-- right rays -->
+    <line x1="32" y1="38" x2="45" y2="12"/>
+    <line x1="32" y1="38" x2="53" y2="19"/>
+    <line x1="32" y1="38" x2="56" y2="30"/>
+    <line x1="32" y1="38" x2="54" y2="38"/>
+    <!-- intermediate left -->
+    <line x1="32" y1="38" x2="14" y2="15"/>
+    <line x1="32" y1="38" x2="9"  y2="25"/>
+    <!-- intermediate right -->
+    <line x1="32" y1="38" x2="50" y2="15"/>
+    <line x1="32" y1="38" x2="55" y2="25"/>
+  </g>
+
+  <!-- Sun semicircle (gold) -->
+  <path d="M18 38 A14 14 0 0 1 46 38 Z" fill="#C9A03D"/>
+
+  <!-- Open book (green) -->
+  <!-- Left page -->
+  <path d="M12 44 Q22 36 32 39 L32 54 Q22 51 12 56 Z" fill="#0F5A42"/>
+  <!-- Right page -->
+  <path d="M52 44 Q42 36 32 39 L32 54 Q42 51 52 56 Z" fill="#0F5A42"/>
+  <!-- Spine highlight -->
+  <line x1="32" y1="39" x2="32" y2="54" stroke="#080C0A" stroke-width="1" opacity="0.3"/>
+
+  <!-- Thin gold ring border -->
+  <circle cx="32" cy="32" r="30" fill="none" stroke="#C9A03D" stroke-width="1.2" opacity="0.6"/>
+</svg>

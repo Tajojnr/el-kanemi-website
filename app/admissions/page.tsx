@@ -1,4 +1,5 @@
-﻿import NavBar from "../components/NavBar";
+﻿import Footer from "../components/Footer";
+import NavBar from "../components/NavBar";
 
 const steps = [
   {
@@ -66,8 +67,8 @@ export default function AdmissionsPage() {
             Admissions
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#F0EDE8]/75 sm:text-lg">
-            Everything a prospective family â€” or a prospective diploma
-            applicant â€” needs to know about applying to El-Kanemi College.
+            Everything a prospective family or a prospective diploma
+            applicant needs to know about applying to El-Kanemi College.
           </p>
         </div>
       </section>
@@ -81,7 +82,7 @@ export default function AdmissionsPage() {
               className="rounded-2xl bg-[#F0EDE8] p-7 shadow-sm transition hover:shadow-md sm:p-8"
             >
               <p className="text-xs font-semibold uppercase tracking-wider text-[#0F5A42]">
-                Nursery â€“ Secondary
+                Nursery – Secondary
               </p>
               <h2 className="mt-2 font-serif text-xl text-[#080C0A] sm:text-2xl">
                 School Admissions
@@ -91,7 +92,7 @@ export default function AdmissionsPage() {
                 Secondary school.
               </p>
               <span className="mt-4 inline-block text-sm font-semibold text-[#0F5A42]">
-                See requirements â†“
+                See requirements ↓
               </span>
             </a>
 
@@ -110,14 +111,14 @@ export default function AdmissionsPage() {
                 details are still being finalised.
               </p>
               <span className="mt-4 inline-block text-sm font-semibold text-[#0F5A42]">
-                Visit the diploma page â†“
+                Visit the diploma page ↓
               </span>
             </a>
           </div>
         </div>
       </section>
 
-      {/* APPLICATION STEPS â€” genuine sequence, numbered */}
+      {/* APPLICATION STEPS — genuine sequence, numbered */}
       <section id="school-admissions" className="bg-[#F0EDE8] px-4 py-14 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-3xl">
           <p className="text-center text-xs font-semibold uppercase tracking-[0.25em] text-[#0F5A42]">
@@ -197,7 +198,7 @@ export default function AdmissionsPage() {
               Fees vary by level and are reviewed each academic session. For
               the current fee schedule, payment plan options, and any
               available support for families, please contact the
-              admissions office directly â€” our staff will walk you through
+              admissions office directly, our staff will walk you through
               what applies to your child's level.
             </p>
             <a
@@ -229,6 +230,7 @@ export default function AdmissionsPage() {
         </div>
       </section>
 
-      </main>
+      <Footer />
+    </main>
   );
 }

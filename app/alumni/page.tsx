@@ -1,34 +1,58 @@
-﻿import NavBar from "../components/NavBar";
-import { submitAlumniProfile } from "@/app/actions/alumni";
+﻿import Footer from "../components/Footer";
+import NavBar from "../components/NavBar";
+import AlumniForm from "./components/AlumniForm";
 
-const spotlights = [
+const notableAlumni = [
   {
-    name: "Aisha Mohammed",
-    field: "Physician",
-    quote:
-      "El-Kanemi gave me the foundation to pursue medicine with purpose.",
+    name: "Ibrahim Barkindo",
+    field: "Judiciary",
+    note: "Chief Judge of Adamawa State.",
   },
   {
-    name: "Ibrahim Yusuf",
-    field: "Islamic Scholar & Educator",
-    quote:
-      "The hifz programme here shaped how I still approach learning today.",
+    name: "Ramad Mikail",
+    field: "Judiciary",
+    note: "Chief Judge of Borno State.",
   },
   {
-    name: "Fatima Bello",
-    field: "Civil Engineer",
-    quote:
-      "I carry the discipline I learned at El-Kanemi into everything I build.",
+    name: "Professor Thani Isa AbdulMu'min",
+    field: "Academia",
+    note: "University lecturer, University of Maiduguri, among several El-Kanemi graduates now teaching at the university level.",
+  },
+  {
+    name: "Sheikh Judge Zubair Muhammad Wasagu",
+    field: "Leadership",
+    note: "An El-Kanemi graduate himself, now the College's own Director General.",
+  },
+  {
+    name: "Dr. Muhammad sani Idris al-Blatori",
+    field: "Leadership & Politics",
+    note: "Graduated from El-Kanemi in 1986, later returning as the College's longest serving Director General and, more recently, Commissioner for Education, Yobe State.",
   },
 ];
 
-const stats = [
-  { field: "Education", count: "120+" },
-  { field: "Medicine & Health", count: "85+" },
-  { field: "Engineering", count: "60+" },
-  { field: "Islamic Scholarship", count: "200+" },
-  { field: "Business", count: "70+" },
-  { field: "Public Service", count: "40+" },
+const graduateSectors = [
+  { sector: "Military", names: "Bashir Zakariya; Rabi' Salah al-Din Ibrahim" },
+  { sector: "Judiciary", names: "Ibrahim Barkindo, Chief Judge of Adamawa State; Ramad Mikail, Chief Judge of Borno State; Judge Umar Abdullah, Borno State; Omar Gambo Abubakar" },
+  { sector: "Police", names: "Murtada Sa'id; Dawud Muhammad; Thalith Shaykhu; Adam Angbdu" },
+  { sector: "Intelligence", names: "Sanusi Musa; Salih Umar Salih; Yaghna Kashla" },
+  { sector: "Customs", names: "Ahmad Hasan; Ibrahim Abd al-Jalil; Abubakar Ahmad" },
+  { sector: "Immigration & Passports", names: "Abubakar Ahmad Sa'id; Ahmad Hasan" },
+  { sector: "Diplomacy", names: "Wada'a al-Hasiba; Bashir Ibrahim Salih; Musa Jibril Musa; Ibrahim Abd al-Qadir" },
+  { sector: "Politics & Public Service", names: "Al-Hajj Ghanna Mustafa; Dr. Muhammad sani Idris al-Blatori; Engineer Ibrahim Umar Abah" },
+  {
+    sector: "Medicine",
+    names: "Kiyari Angmdu; Dr. Jibril Khalil al-Rahman; Mustafa Lawan; Muhammad Ghuni; Abdullah Muhammad Abubakar; Abubakar M. Askari; Mustafa Ali Mangula; Muhammad Abubakar Muhammad; Ahmad Saghir Mustafa; Babagana Bakr Kamshi; Fatima Mala Mustafa; Firdaws Muhammad Sulayman; Usama Sulayman Baraya; Fatima Bakr Adam; Sa'ada Muhammad Abd al-Karim; A'isha Bakr Ashghar; Muhammad Adu; Nabila Zakariya; Idris Umar Hanbali (Veterinary); Abd al-Hamid Muhammad; Ahmad Zakariya, practicing in Nigeria and abroad across many specialties",
+  },
+  {
+    sector: "Academia",
+    names: "Prof. Dr. Thani Isa AbdulMu'min; Prof. Dr. Ahmad Ammah Kharsa; Prof. Dr. Muhammad Salih Jamal; Prof. Dr. Jidda Hasan; Prof. Dr. Malam Mi Muhammad; Prof. Dr. Ali Qamar al-Sulayk (King Faisal University, Chad); Prof. Dr. al-Amin (Academy of Sports Excellence, Saudi Arabia); Dr. Abd al-Rahman Jidda Bakhit and Dr. Abd al-Qadir Abd al-Karim in the Faculty of Sharia and Law",
+  },
+];
+
+const spotlightPlaceholders = [
+  { name: "Your name here", field: "Your field", quote: "Share what El-Kanemi meant for where you are today." },
+  { name: "Your name here", field: "Your field", quote: "Be one of the first alumni featured on this page." },
+  { name: "Your name here", field: "Your field", quote: "Submit your story using the form below." },
 ];
 
 export default function AlumniPage() {
@@ -36,161 +60,127 @@ export default function AlumniPage() {
     <main className="bg-[#F0EDE8] text-[#080C0A]">
       <NavBar />
 
-      {/* Hero */}
-      <section className="px-4 sm:px-6 py-14 sm:py-20 bg-[#0F5A42] text-[#F0EDE8] text-center">
-        <p className="text-xs sm:text-sm uppercase tracking-widest text-[#C9A03D] mb-3">
-          Alumni
-        </p>
-        <h1 className="text-3xl sm:text-5xl font-semibold mb-4">
-          Where our graduates are
-        </h1>
-        <p className="max-w-xl mx-auto text-sm sm:text-base text-[#F0EDE8]/85">
-          Fifty years of El-Kanemi College have sent graduates into medicine,
-          scholarship, engineering, and public life across Nigeria and
-          beyond.
-        </p>
-      </section>
-
-      {/* Alumni Spotlight */}
-      <section className="px-4 sm:px-6 py-14 sm:py-20 bg-white">
-        <h2 className="text-2xl sm:text-3xl font-semibold text-center mb-10">
-          Alumni Spotlight
-        </h2>
-        <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 max-w-5xl mx-auto">
-          {spotlights.map((person) => (
-            <div
-              key={person.name}
-              className="rounded-2xl bg-white shadow-sm p-6 flex flex-col items-center text-center"
-            >
-              <div className="w-24 h-24 rounded-full bg-[#F0EDE8] mb-4" />
-              <h3 className="font-semibold text-lg">{person.name}</h3>
-              <p className="text-[#0F5A42] text-sm mb-3">{person.field}</p>
-              <p className="text-sm text-[#080C0A]/70 italic">
-                &ldquo;{person.quote}&rdquo;
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Where Our Graduates Are */}
-      <section className="px-4 sm:px-6 py-14 sm:py-20 bg-[#F0EDE8]">
-        <h2 className="text-2xl sm:text-3xl font-semibold text-center mb-10">
-          Where Our Graduates Are
-        </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
-          {stats.map((s) => (
-            <div
-              key={s.field}
-              className="rounded-2xl bg-white shadow-sm p-5 text-center"
-            >
-              <p className="text-2xl font-semibold text-[#0F5A42]">
-                {s.count}
-              </p>
-              <p className="text-xs uppercase tracking-wide text-[#080C0A]/60 mt-1">
-                {s.field}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* WhatsApp community */}
-      <section className="px-4 sm:px-6 py-10 bg-white text-center">
-        <a
-          href="https://chat.whatsapp.com/REPLACE_WITH_INVITE_LINK"
-          className="inline-block rounded-full border border-[#0F5A42] text-[#0F5A42] px-8 py-3.5 text-sm font-semibold hover:bg-[#0F5A42] hover:text-white transition-colors"
-        >
-          Join the Alumni WhatsApp community
-        </a>
-      </section>
-
-      {/* Submission form */}
-      <section className="px-4 sm:px-6 py-14 sm:py-20 bg-[#F0EDE8]">
-        <div className="max-w-xl mx-auto rounded-2xl bg-white shadow-sm p-6 sm:p-10">
-          <h2 className="text-2xl sm:text-3xl font-semibold mb-2 text-center">
-            Add your profile
-          </h2>
-          <p className="text-sm text-[#080C0A]/60 mb-8 text-center">
-            Share where you are today and inspire the next generation of
-            El-Kanemi students.
+      <section className="bg-[#080C0A] px-4 py-14 sm:px-6 sm:py-20">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#C9A03D] sm:text-sm">
+            Where they are now
           </p>
-
-          <form action={submitAlumniProfile} className="flex flex-col gap-5">
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="name" className="text-sm font-medium">
-                Full name
-              </label>
-              <input
-                id="name"
-                name="name"
-                type="text"
-                required
-                className="rounded-full border border-[#080C0A]/15 px-5 py-3 text-sm focus:outline-none focus:border-[#0F5A42]"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="field" className="text-sm font-medium">
-                Field / profession
-              </label>
-              <input
-                id="field"
-                name="field"
-                type="text"
-                required
-                className="rounded-full border border-[#080C0A]/15 px-5 py-3 text-sm focus:outline-none focus:border-[#0F5A42]"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="bio" className="text-sm font-medium">
-                Short bio / quote
-              </label>
-              <textarea
-                id="bio"
-                name="bio"
-                required
-                rows={4}
-                className="rounded-2xl border border-[#080C0A]/15 px-5 py-3 text-sm focus:outline-none focus:border-[#0F5A42]"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="photo" className="text-sm font-medium">
-                Photo (optional)
-              </label>
-              <input
-                id="photo"
-                name="photo"
-                type="file"
-                accept="image/*"
-                className="text-sm file:mr-4 file:rounded-full file:border-0 file:bg-[#F0EDE8] file:px-4 file:py-2 file:text-sm"
-              />
-            </div>
-
-            <label className="flex items-start gap-3 text-sm text-[#080C0A]/70">
-              <input
-                type="checkbox"
-                name="consent"
-                required
-                className="mt-1"
-              />
-              I consent to my name, field, and quote being displayed publicly
-              on this page.
-            </label>
-
-            <button
-              type="submit"
-              className="rounded-full bg-[#C9A03D] text-[#080C0A] font-semibold px-8 py-3.5 text-sm hover:bg-[#A67C2E] transition-colors self-start"
-            >
-              Submit profile
-            </button>
-          </form>
+          <h1 className="mt-4 font-serif text-4xl leading-[1.1] text-[#F0EDE8] sm:text-5xl">
+            Alumni
+          </h1>
+          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#F0EDE8]/75 sm:text-lg">
+            Since El-Kanemi's first graduating class in 1981, thousands of
+            alumni have carried what they learned here into medicine, law,
+            academia, and public service across Nigeria and beyond.
+          </p>
         </div>
       </section>
 
-      </main>
+      <section className="bg-white px-4 py-14 sm:px-6 sm:py-20">
+        <div className="mx-auto max-w-4xl">
+          <p className="text-center text-xs font-semibold uppercase tracking-[0.25em] text-[#0F5A42]">
+            A few names among thousands
+          </p>
+          <h2 className="mt-3 text-center font-serif text-2xl text-[#080C0A] sm:text-3xl">
+            Notable Alumni
+          </h2>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2">
+            {notableAlumni.map((alum) => (
+              <div key={alum.name} className="rounded-2xl bg-[#F0EDE8] p-6 shadow-sm sm:p-7">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#C9A03D]">
+                  {alum.field}
+                </p>
+                <h3 className="mt-1 font-serif text-lg text-[#080C0A]">{alum.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#080C0A]/65">
+                  {alum.note}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#F0EDE8] px-4 py-14 sm:px-6 sm:py-20">
+        <div className="mx-auto max-w-4xl">
+          <p className="text-center text-xs font-semibold uppercase tracking-[0.25em] text-[#0F5A42]">
+            Fifty years of graduates
+          </p>
+          <h2 className="mt-3 text-center font-serif text-2xl text-[#080C0A] sm:text-3xl">
+            Where Our Graduates Are
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-center text-sm text-[#080C0A]/60">
+            El-Kanemi graduates have gone on to reduce illiteracy, spread
+            Arabic and Islamic culture, and serve across nearly every
+            sector. The list below is a small, selected sample, not a full
+            record.
+          </p>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            {graduateSectors.map((g) => (
+              <div key={g.sector} className="rounded-2xl bg-white p-6 shadow-sm">
+                <h3 className="font-serif text-base text-[#080C0A]">{g.sector}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#080C0A]/60">{g.names}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white px-4 py-14 sm:px-6 sm:py-20">
+        <div className="mx-auto max-w-5xl">
+          <p className="text-center text-xs font-semibold uppercase tracking-[0.25em] text-[#0F5A42]">
+            In their own words
+          </p>
+          <h2 className="mt-3 text-center font-serif text-2xl text-[#080C0A] sm:text-3xl">
+            Alumni Spotlight
+          </h2>
+          <div className="mt-10 grid gap-6 sm:grid-cols-3">
+            {spotlightPlaceholders.map((s, i) => (
+              <div key={i} className="rounded-2xl bg-[#F0EDE8] p-6 shadow-sm">
+                <div className="mb-4 aspect-square w-16 rounded-full bg-[#080C0A]/10" />
+                <p className="text-sm italic leading-relaxed text-[#080C0A]/70">
+                  &ldquo;{s.quote}&rdquo;
+                </p>
+                <p className="mt-4 font-serif text-sm text-[#080C0A]">{s.name}</p>
+                <p className="text-xs text-[#080C0A]/50">{s.field}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#0F5A42] px-4 py-14 sm:px-6 sm:py-20">
+        <div className="mx-auto max-w-2xl">
+          <div className="text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#C9A03D]">
+              Are you an El-Kanemi graduate?
+            </p>
+            <h2 className="mt-3 font-serif text-2xl text-[#F0EDE8] sm:text-3xl">
+              Tell us your story
+            </h2>
+            <p className="mx-auto mt-3 max-w-md text-sm text-[#F0EDE8]/75 sm:text-base">
+              Submit your profile to be featured on this page, and join the
+              alumni community to stay connected with fellow graduates.
+            </p>
+          </div>
+
+          <AlumniForm />
+
+          <div className="mt-8 text-center">
+            <p className="text-sm text-[#F0EDE8]/70">
+              Prefer to connect directly with other graduates?
+            </p>
+            <a
+              href="#"
+              className="mt-3 inline-block rounded-full border border-[#F0EDE8]/30 px-8 py-3.5 text-sm font-semibold text-[#F0EDE8] transition hover:border-[#F0EDE8]/60"
+            >
+              Join the Alumni WhatsApp community
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </main>
   );
 }
 
